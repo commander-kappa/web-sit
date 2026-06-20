@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S.IT in the Web</title>
+  <link rel="stylesheet" href="CSS/staticStyles.css">
+  <link rel="stylesheet" href="CSS/dynamicStyles.css">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+
+<body>
+<div id="frame_head">
+    <div id="frame_head_width">
+        <img id="head_icon" src="https://cdn.discordapp.com/attachments/406915848104574976/1123220983663317073/sitintheweb.jpg" alt="S.IT in the web. Logo Icon" style="border-radius: 12px">
+        <div><p>S.IT IN THE WEB</p></div>
+        <p id="button_switchMenu_main" tabindex="0">Hauptmenü</p>
+        <p id="button_switchMenu_plan" tabindex="0">Sitzpläne</p>
+        <p id="button_switchMenu_list" tabindex="0">Teilnehmerlisten</p>
+        <p id="button_switchMenu_group" tabindex="0">Gruppentools</p>
+        <p id="button_switchMenu_back" tabindex="0">Zurück</p>
+    </div>
+</div>
+
+<div id="frame_content">
+
+    <div class="menu menu_select" id="menu_select_plan">
+        <div class="head" id="head_select_plan">
+            <div></div>
+            <div>SITZPLÄNE</div>
+            <p class="link_create" id="button_select_plan_create">NEU ERSTELLEN</p>
+        </div>
+
+        <div class="content" id="content_select_plan">
+            <div class="select select_plan" id="select_plan_0" title="ITAZ_H102">
+                <h3>ITAZ H102</h3>
+                <button class="button_select_select">auswählen</button>
+                <button class="button_select_edit">bearbeiten</button>
+                <button class="button_select_delete">löschen</button>
+            </div>
+
+            <div class="select select_plan" id="select_plan_1" title="ITAZ_H204">
+                <h3>ITAZ H204</h3>
+                <button class="button_select_select">auswählen</button>
+                <button class="button_select_edit">bearbeiten</button>
+                <button class="button_select_delete">löschen</button>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="menu menu_select" id="menu_select_list">
+        <div class="head" id="head_select_list">
+            <div></div>
+            <div>TEILNEHMERLISTEN</div>
+            <p class="link_create" id="button_select_list_create">NEU ERSTELLEN</p>
+        </div>
+
+        <div class="content" id="content_select_list">
+            <div class="select select_list" id="select_list_0" title="ITAZ_H102">
+                <h3>AZUBI22</h3>
+                <button class="button_select_select">auswählen</button>
+                <button class="button_select_edit">bearbeiten</button>
+                <button class="button_select_delete">löschen</button>
+            </div>
+
+            <div class="select select_list" id="select_list_1" title="ITAZ_H204">
+                <h3>AZUBI22 +</h3>
+                <button class="button_select_select">auswählen</button>
+                <button class="button_select_edit">bearbeiten</button>
+                <button class="button_select_delete">löschen</button>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="menu menu_select" id="menu_select_assignment">
+        <div class="head" id="head_select_assignment">
+            <div></div>
+            <div>SITZPLATZZUWEISUNGEN</div>
+            <p></p>
+        </div>
+
+        <div class="content" id="content_select_assignment">
+            <div class="select select_list" id="select_assignment_0" title="ITAZ_H102 AZUBI22FIA">
+                <h3>ITAZ_H102 AZUBI22FIA</h3>
+                <button class="button_select_select">auswählen</button>
+                <button class="button_select_edit">bearbeiten</button>
+                <button class="button_select_delete">löschen</button>
+            </div>
+
+            <div class="select select_list" id="select_assignment_1" title="ITAZ_H204 AZUBI22FIA">
+                <h3>ITAZ_H204 AZUBI22FIA</h3>
+                <button class="button_select_select">auswählen</button>
+                <button class="button_select_edit">bearbeiten</button>
+                <button class="button_select_delete">löschen</button>
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="menu menu_plan" id="menu_showPlan">
+        <div class="head">
+            <div><p id="text_showPlan_head">KEINEN GÜLTIGEN SITZPLAN GELADEN</p></div>
+        </div>
+        <div class="content">
+            <div class="bar" id="bar_showPlan_assignment">
+                <button id="button_showPlan_autoAssign">Automatische Zuweisung</button>
+                <button id="button_showPlan_manualAssign">Manuelle Zuweisung</button>
+                <button id="button_showPlan_loadAssign">Zuweisung Laden</button>
+                <button id="button_showPlan_saveAssign">Zuweisung Speichern</button>
+            </div>
+            <div class="bar" id="bar_showPlan_save" hidden="hidden">
+                <label for="input_saveAssign">Name: </label>
+                <input id="input_saveAssign" type="text">
+                <button id="button_saveAssign">Speichern bestätigen</button>
+                <p id="message_saveAssign"></p>
+            </div>
+            <div><p style="color: #dddddd; margin-left: 16px" id="text_showPlan_listName">Teilnehmerliste: -</p></div>
+            <div class="grid" id="grid_showPlan">
+
+            </div>
+            <div class="content" id="content_select_attendees" hidden="hidden">
+                <div class="select select_attendee" id="select_attendee_0" title="Name">
+                    <h3>Name</h3>
+                    <button class="button_select_select">auswählen</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="menu menu_plan" id="menu_createPlan" hidden>
+        <div class="head">
+            <div></div>
+            <div>
+                <p>SITZPLAN ERSTELLEN</p>
+            </div>
+            <div></div>
+        </div>
+        <div class="content">
+                <div id="bar_createPlan_labels" class="bar_createPlan">
+                  <label for ="text_createPlan_name">Name</label>
+                  <label for ="number_createPlan_cols">Spalten</label>
+                  <label for ="number_createPlan_rows">Reihen</label>
+                  <label for ="number_createPlan_seatSize">Sitzgröße in Pixel</label>
+                  <div><p id="message_savePlan"></p></div>
+                </div>
+                <div id="bar_createPlan_createLayoutInputs" class="bar_createPlan">
+                  <input type="text" id="text_createPlan_name">
+                  <input type="number" min="1" max="16" id="number_createPlan_cols" class="number_input" value="1">
+                  <input type="number" min="1" max="16" id="number_createPlan_rows" class="number_input" value="1">
+                  <input type="number" min="75" max="255"id="number_createPlan_seatSize" value="75" class="number_input">
+                  <button id="button_createPlan_createLayout">Layout erstellen</button>
+                  <div id="buttons_createPlan_save">
+                    <button id="button_createPlan_saveLayout" hidden="hidden">Save Layout</button>
+                    <button id="button_createPlan_resetLayout" hidden="hidden">Reset Layout</button>
+                  </div>
+                </div>
+            <div class="grid" id="grid_createPlan">
+
+            </div>
+        </div>
+    </div>
+
+    <div class="menu menu_list" id="menu_createList">
+        <div class="head head2">
+            <div><p>TEILNEHMERLISTE ERSTELLEN</p></div>
+        </div>
+        <div class="content">
+            <div id="bar_createList">
+                <label for ="text_createList_name">Name: </label>
+                <input type="text" id="text_createList_name">
+                <label for ="select_createList_duration">Gültigkeitsdauer: </label>
+                <select id="select_createList_duration" name="duration">
+                    <option value='0'>1 Woche</option>
+                    <option value='1'>2 Wochen</option>
+                    <option value='2'>1 Monat</option>
+                    <option value='3'>3 Monate</option>
+                    <option value='4'>1 Halbjahr</option>
+                    <option value='5'>2 Halbjahre</option>
+                    <option value='6'>3 Halbjahre</option>
+                </select>
+                <button id="buttons_createList_save">Speichern</button>
+                <div><p id="message_saveList"></p></div>
+            </div>
+            <div id="list_createList">
+                <!-- here list items -->
+            </div>
+                <div class="createList_add">
+                    <label for ="text_createList_new" style="align-self: center; font-size: large;">Neuer Teilnehmer: </label>
+                    <input type="text" id="text_createList_new">
+                    <button id="button_createList_newAdd">Hinzufügen</button>
+                </div>
+        </div>
+    </div>
+
+    <div class="menu menu_group" id="menu_group">
+        <div class ="head head2">
+            <div><p>GRUPPENTOOLS</p></div>
+        </div>
+        <div class="content">
+            <div id="bar_groupTools_labels" class="bar_groupTools">
+                <label for ="select_groupTools_list">Liste</label>
+                <label for ="number_groupTools_size">Anzahl</label>
+                <label for ="select_groupTools_type">Aufteilungsart</label>
+            </div>
+            <div id="bar_groupTools_inputs" class="bar_groupTools">
+                <select id="select_groupTools_list" name="list">
+                    <option value=" ">placeholder</option>
+                </select>
+                <input type="number" min="2" max="99" id="number_groupTools_size" class="number_input" value="2">
+                <select id="select_groupTools_type" name="type">
+                    <option value="0">Teilnehmer pro Gruppe</option>
+                    <option value="1">Anzahl Gruppen</option>
+                </select>
+                <button id="button_groupTools_calculate">Aufteilung berechnen</button>
+            </div>
+            <div><p id="message_makeGroups" style="padding-left: 20px; padding-right: 20px"></p></div>
+
+            <div id="box_groups">
+                <table class="table_group" hidden="hidden">
+                    <thead>
+                        <tr><th>GRUPPE 1</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Maximilian</td></tr>
+                        <tr><td>Helge</td></tr>
+                        <tr><td>Jannick</td></tr>
+                        <tr><td>Lan</td></tr>
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+    </div>
+
+
+</div>
+
+<script src="./JS/refactoredWebSIT.js"></script>
+
+</body>
+</html>

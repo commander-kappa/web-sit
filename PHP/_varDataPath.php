@@ -1,0 +1,1 @@
+<?php $DATA_PATH = '../Data'?>

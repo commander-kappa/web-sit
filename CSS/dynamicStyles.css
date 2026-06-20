@@ -1,0 +1,78 @@
+.grid {
+    display: grid;
+    padding: 16px;
+    margin: 20px auto;
+    gap: 10px;
+}
+
+#grid_showPlan {
+    grid-template-columns: repeat(8, 1fr);
+}
+
+#grid_createPlan {
+    max-width: 1750px;
+    grid-template-columns: repeat(8, 1fr);
+}
+
+
+.seat {
+    height: 75px;
+    background-color: #555;
+    border-radius: 5px;
+    text-align: center;
+    font-size: 22px;
+    color: #222222;
+}
+
+.seat:hover, .seat:focus {
+    background-color: #acacac;
+}
+
+
+
+.seat_none {
+
+}
+
+.occupied {
+    background-color: #dddddd;
+}
+
+
+.create_none {
+    display: grid;
+    grid-template-columns: 100%;
+    height: 70px;
+    border-radius: 5px;
+    text-align: center;
+
+    border: 5px solid #888888;
+
+    font-size: 22px;
+    color: #dddddd;
+}
+
+.create_seat {
+    height: 70px;
+    background-color: #acacac;
+    border-radius: 5px;
+    text-align: center;
+    border: 5px solid #888888;
+
+    font-size: 22px;
+    color: #333333;
+}
+
+
+.button_create{
+    border-radius: 0px;
+    background-color: #333333;
+}
+
+.button_remove {
+    border-radius: 0px;
+}
+
+.number_priority {
+
+}

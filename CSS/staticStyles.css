@@ -1,0 +1,345 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0px;
+    background-color: #222222;
+}
+
+h3 {
+    color: #dddddd;
+}
+
+#frame_head {
+    display: flex;
+    justify-content: center;
+    background-color: #151515;
+
+}
+
+#frame_head_width {
+    display: flex;
+    align-items: center;
+    width: 85%;
+    overflow: hidden;
+    height: 75px;
+    background-color: #151515;
+    flex-grow: 0;
+    max-width: 1750px;
+    min-width: 800px;
+    
+}
+
+#head_icon {
+    align-self: stretch;
+}
+
+#frame_head_width div {
+    display: flex;
+    color:#ffffff;
+    font-size: xx-large;
+    font-weight: bold;
+    align-items: center;
+    padding: 10px;
+    border-right: 3px solid #dddddd;
+    min-width: 150px;
+}
+
+#frame_head_width > p {
+    padding: 10px;
+    margin: 10px;
+    color: #dddddd;
+    font-size: larger;
+}
+#frame_head_width > p:hover, #frame_head_width > p:focus  {
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+#frame_content {
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.head {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    color: #dddddd;
+    background-color: #151515;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+
+.head div {
+    text-align: center;
+    font-size: x-large;
+    font-weight: bold;
+    align-self: center;
+}
+
+
+
+.menu {
+    background-color: #333333;
+    border-radius: 12px;
+    width: 85%;
+    max-width: 1750px;
+    min-width: 600px;
+}
+
+.menu_select {
+    max-width: 1000px;
+}
+
+
+
+.select, .element_select {
+    display: grid;
+    grid-template-columns: 1fr 100px 100px 100px 8px;
+    gap: 8px;
+}
+
+.select_attendee {
+    grid-template-columns: 1fr 250px;
+}
+
+
+.element_select:hover, .select:hover, .createList_item:hover {
+    background-color: #272727;
+}
+
+.select h3, .element_select h3 {
+    margin-left: 10px;
+}
+
+.createList_item > h3 {
+    justify-self: right;
+
+}
+
+
+#menu_showPlan .head {
+    display: flex;
+    justify-content: center;
+}
+
+.head2 {
+    display: flex;
+    justify-content: center;
+}
+
+.createList_add {
+    display: grid;
+    grid-template-columns: 150px 1fr 15%;
+    margin-left:16px;
+    margin-top: 8px;
+    margin-bottom: 8px;
+}
+
+#bar_showPlan_assignment {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 15px;
+    margin-left: 16px;
+    margin-right: 16px;
+    margin-top: 8px;
+}
+
+#bar_showPlan_save {
+    display: flex;
+    justify-content: left;
+    align-items: center;
+    border: 2px solid #acacac;
+    border-radius: 6px;
+    margin-left: 16px;
+    margin-right: 16px;
+    gap: 15px;
+}
+
+.saveAssign_toggled {
+    background-color: #acacac;
+    color: #222222;
+}
+
+input[type="text"] {
+    font-size: large;
+    background-color: #00000000;
+    border: 0px solid;
+    color: #dddddd;
+    border-bottom: 3px solid #acacac;
+    padding-left: 10px;
+}
+
+#text_createPlan_name {
+    width: 100%;
+}
+
+select {
+    font-size: large;
+    background-color: #00000000;
+    border: 0px solid;
+    color: #dddddd;
+    border-bottom: 3px solid #acacac;
+    padding-left: 10px;
+}
+
+select > option {
+    color: #333333;
+}
+
+.number_input {
+    font-size: large;
+    background-color: #00000000;
+    border: 0px solid;
+    color: #dddddd;
+    padding-left: 0px;
+    width: 100%;
+    text-align: center;
+}
+.link_create:hover {
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.bar_createPlan{
+    margin-left: 16px;
+    margin-right: 16px;
+    margin-top: 8px;
+
+}
+
+#bar_createList{
+    margin-left: 16px;
+    margin-right: 16px;
+    margin-top: 8px;
+
+}
+
+.createList_item {
+    display: grid;
+    grid-template-columns: 16px 34px 1fr 15%;
+    font-size: smaller;
+
+}
+.button_create {
+    font-size: 1em;
+}
+
+.button_createList_remove {
+    font-size: large;
+    margin: 4px;
+}
+
+
+#bar_modes {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+}
+
+.button_modes {
+
+}
+.button_remove {
+    width: 100%;
+    font-size: 1em;
+}
+
+.prioSelector {
+    width: 75%;
+    text-align: center;
+    background-color: #333333;
+    color: #dddddd;
+    font-size: large;
+    border: 0px solid;
+    border-radius: 8px;
+}
+
+.element_select {
+
+}
+
+.bar_createPlan {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+}
+.bar_groupTools {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    margin-left: 16px;
+    margin-right: 16px;
+    margin-top: 8px;
+}
+
+#box_groups{
+    display: flex;
+    margin-left: 16px;
+    margin-right: 16px;
+    margin-top: 16px;
+    justify-content: space-around;
+    flex-wrap: wrap;
+}
+thead{
+    font-size: large;
+    text-align: center;
+    color:#dddddd;
+}
+.thead_container {
+    background-color: #222222;
+}
+tbody{
+    text-align: center;
+    color:#acacac;
+}
+
+#bar_showPlan {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+}
+#bar_showPlan_saveFill {
+    display: grid;
+    grid-template-columns: 50% 25% 25%;
+}
+
+label {
+    color: #dddddd;
+}
+
+#buttons_createPlan_save {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+button {
+    background-color: #555;
+    color:#dddddd;
+    border-radius: 12px;
+    font-size: larger;
+    padding: 8px;
+    border: 0px solid #dddddd;
+}
+button:hover, button:focus {
+    background-color: #dddddd;
+    color: #222222
+}
+
+button:disabled {
+    background-color: #151515;
+    color: #acacac
+}
+#menu_select {
+    display: flex;
+    justify-content: center;
+}
+.menu_select {
+    background-color: #333333;
+    border-radius: 12px;
+}
+.button_select {
+    width: 100px;
+    margin: 4px;
+}
+.button_select_select {
+    margin: 4px;
+}
