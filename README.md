@@ -1,5 +1,5 @@
 # S.IT in the Web / WebSIT
-WebSIT is a PHP based Attendance/Seating web application, suitable for classrooms and offices. Create room layouts, attendee lists and course configuration the web interface.
+WebSIT is a PHP based Attendance/Seating web application, suitable for classrooms and offices. Create room layouts, attendee lists and course configuration through the web interface.
 ## Language
 UI and Code Comments in GERMAN.
 ## Context
