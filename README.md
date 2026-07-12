@@ -5,6 +5,18 @@ A comprehensive, web-based attendance and seating management application designe
 **WebSIT** was an educational project developed during the first year of my Software Development apprenticeship in 2023. While primarily created for learning purposes and to be applied within our apprentices laboratory, it has practical applications in real classroom and office environments.
 **Language**: German (UI and code comments)
 
+## Table of Contents
+
+- [Features](#features)
+- [Stack](#stack)
+- [Project Structure](#project_structure)
+- [Installation](#installation)
+- [Usage](#usage)
+- [License](#license)
+- [Contributing](#contributing)
+- [Credits](#credits)
+- [Contact](#contact)
+
 ## Features
 
 - **Room Layout Management** – Design and customize room layouts with configurable grid-based seat arrangements
@@ -31,7 +43,13 @@ web-sit/
 ├── CSS/                    
 │   ├── staticStyles.css    # Static styling
 │   └── dynamicStyles.css   # Dynamic styling
-└── PHP/                    # Backend scripts
+├── PHP/                   
+│   ├── _func*.php          # Reusable php functions
+│   ├── _varDataPath*.php   # Sets DATA_PATH through import
+│   ├── cleanData.php       # Checks for expired Lists and deletes them
+│   ├── loadFiles.php       # Sends requested files to the client
+│   ├── removeFile.php      # Removes requested File
+│   └── writeData.php       # Validates and saves incomming data 
 ```
 
 ## Installation
