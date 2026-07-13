@@ -1,1 +1,1 @@
-<?php $DATA_PATH = '../Data'?>
+<?php $DATA_PATH = '../data'?>

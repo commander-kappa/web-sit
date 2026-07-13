@@ -6,8 +6,8 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     echo 'ERROR_SERVER: MENU NAME NOT DEFINED';
 } elseif(
     $_POST['menuName'] !== 'plans' &&
-    $_POST['menuName'] !== 'assignedPlans' &&
-    $_POST['menuName'] !== 'attendeeLists'
+    $_POST['menuName'] !== 'seats' &&
+    $_POST['menuName'] !== 'lists'
 ) {
     echo 'ERROR_SERVER: INVALID MENU NAME';
 } else {

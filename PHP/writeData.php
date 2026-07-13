@@ -29,7 +29,6 @@ if (!($_SERVER['REQUEST_METHOD'] === 'POST')) {
         validate_file_name($FILE_NAME, $regex);
         $FILE_NAME = str_replace(' ', '_', $FILE_NAME);
 
-        //TO-DO: dir verlegen mit Data zsm
         require_once './_varDataPath.php';
 
         $dataDir = scandir($DATA_PATH.'/'.$TYPE);
@@ -95,7 +94,7 @@ if (!($_SERVER['REQUEST_METHOD'] === 'POST')) {
                 }
                 break;
 
-            case 'attendeeLists':
+            case 'lists':
 
                 if(
                     !isset($JSON['attendees']) || 
@@ -143,7 +142,7 @@ if (!($_SERVER['REQUEST_METHOD'] === 'POST')) {
                 $JSON['expirationStamp'] = $expirationTimeStamp;
                 break;
             
-            case 'assignedPlans':
+            case 'seats':
                 if(
                 !isset($JSON['planReference']) || 
                 !isset($JSON['attendeeReference']) ||
@@ -155,7 +154,7 @@ if (!($_SERVER['REQUEST_METHOD'] === 'POST')) {
                 validate_file_name($JSON['planReference'], $regex);
                 validate_file_name($JSON['attendeeReference'], $regex);
 
-                if(!file_exists($DATA_PATH.'/attendeeLists/'.$JSON['attendeeReference'].'.json')) {
+                if(!file_exists($DATA_PATH.'/lists/'.$JSON['attendeeReference'].'.json')) {
                     echo 'ERROR_SERVER: REFERENCED LIST "'.$JSON['attendeeReference'].'" DOES NOT EXIST!';
                     die();
                 }
@@ -164,43 +163,14 @@ if (!($_SERVER['REQUEST_METHOD'] === 'POST')) {
                     die();
                 }
 
-                //TO-DO: delete Later
-                /* //OUTDATED: OLD TABLE
-                $table = [];
-                try {
-                    $table =  json_decode(file_get_contents($DATA_PATH.'/assignmentTable.json'), true);
-                } catch (Exception $exc) {
-                    echo 'ERROR_SERVER: ASSIGNMENT TABLE COULD NOT BE LOADED!';
-                    die();
-                }
-
-                $table['attendeeLists'][$JSON['attendeeReference']] = $FILE_NAME;
-                $table['plans'][$JSON['planReference']] = $FILE_NAME;
-
-                //var_dump($table);
-
-                try {
-                    file_put_contents( $DATA_PATH.'/assignmentTable.json', json_encode($table));
-                } catch (Exception $exc) {
-                    echo 'ERROR_SERVER: ASSIGNMENT TABLE COULD NOT BE UPDATED!';
-                    die();
-                }
-                */
-
                 require_once './_funcGetTable.php';
                 require_once './_funcUpdateTable.php';
 
-                $table = get_assignmentTable($DATA_PATH.'/assignmentTable.json');
+                $table = get_meta($DATA_PATH.'/meta.json');
 
                 $table[$FILE_NAME] = [$JSON['planReference'], $JSON['attendeeReference']];
 
-                update_assignmentTable($DATA_PATH.'/assignmentTable.json', json_encode($table));
-
-                  //TO-DO: Sichern, dass keine toten referenzen im Table übrig bleiben???
-                 // es kann passieren, dass der table hier ge-updated wird aber der plan unten nicht gespeichert wird
-
-                //unset($JSON['planReference']); unset($JSON['attendeeReference']);
-
+                update_meta($DATA_PATH.'/meta.json', json_encode($table));
                 break;
 
             default:

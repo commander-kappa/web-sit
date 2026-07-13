@@ -12,8 +12,8 @@ else {
 
     if (!(
         ($fileType === 'plans') ||
-        ($fileType === 'assignedPlans') ||
-        ($fileType === 'attendeeLists')
+        ($fileType === 'seats') ||
+        ($fileType === 'lists')
     )) {
         echo 'ERROR_SERVER: INVALID FILE TYPE SET';
         die();
@@ -36,28 +36,28 @@ else {
 
 
     if ($fileType === 'plans' ||
-        $fileType === 'attendeeLists') {
+        $fileType === 'lists') {
 
-        $table = get_assignmentTable($DATA_PATH.'/assignmentTable.json');
+        $table = get_meta($DATA_PATH.'/meta.json');
 
-        $fType = 0; if($fileType === 'attendeeLists') {$fType = 1;}
+        $fType = 0; if($fileType === 'lists') {$fType = 1;}
 
         $tableKeys = array_keys($table);
 
         foreach ($tableKeys as $key) {
             if($table[$key][$fType] === $FILE_NAME) {
-                remove_file($DATA_PATH.'/assignedPlans/'.$key.'.json', $DATA_PATH.'/_bin/assignedPlans/'.$key.'.json');
+                remove_file($DATA_PATH.'/seats/'.$key.'.json', $DATA_PATH.'/_bin/seats/'.$key.'.json');
                 unset($table[$key]);
             }
         }
-        update_assignmentTable($DATA_PATH.'/assignmentTable.json', json_encode($table));
+        update_meta($DATA_PATH.'/meta.json', json_encode($table));
          //TO-DO: Sichern, dass keine toten referenzen im Table übrig bleiben???
         // es kann passieren, dass der table hier ge-updated wird aber der plan unten nicht gespeichert wird
 
     } else {
-        $table = get_assignmentTable($DATA_PATH.'/assignmentTable.json');
+        $table = get_meta($DATA_PATH.'/meta.json');
         unset($table[$FILE_NAME]);
-        update_assignmentTable($DATA_PATH.'/assignmentTable.json', json_encode($table));
+        update_meta($DATA_PATH.'/meta.json', json_encode($table));
 
     }
 

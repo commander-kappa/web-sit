@@ -1,5 +1,5 @@
 <?php
-function get_assignmentTable($filePath) {
+function get_meta($filePath) {
     try {
         error_reporting(E_ERROR | E_PARSE);
         if(!$table = file_get_contents($filePath)){
